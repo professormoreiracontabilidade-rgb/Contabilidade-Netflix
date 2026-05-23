@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Netflix dos Estudos - Professor Moreira</title>
+
+<style>
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:Arial, Helvetica, sans-serif;
+  background:#020617;
+  color:white;
+}
+
+.app{
+  max-width:430px;
+  margin:auto;
+  min-height:100vh;
+  background:linear-gradient(180deg,#001f4d,#020617 45%);
+  padding-bottom:90px;
+}
+
+.header{
+  padding:24px 16px 16px;
+  background:linear-gradient(135deg,#003b8f,#0077ff);
+  border-radius:0 0 32px 32px;
+}
+
+.header h1{
+  margin:0;
+  font-size:30px;
+  font-weight:900;
+}
+
+.header p{
+  margin:8px 0 0;
+  font-size:16px;
+  line-height:1.4;
+  font-weight:bold;
+}
+
+.search{
+  margin:18px 0 0;
+}
+
+.search input{
+  width:100%;
+  padding:15px;
+  border-radius:18px;
+  border:none;
+  font-size:16px;
+  font-weight:bold;
+}
+
+.continue{
+  margin:18px 14px;
+  padding:18px;
+  border-radius:24px;
+  background:linear-gradient(135deg,#0ea5e9,#1d4ed8);
+  box-shadow:0 8px 25px rgba(0,0,0,.4);
+}
+
+.continue h2{
+  margin:0 0 8px;
+  font-size:22px;
+}
+
+.continue p{
+  margin:0 0 14px;
+  font-size:15px;
+}
+
+.continue button{
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:16px;
+  background:white;
+  color:#003b8f;
+  font-weight:900;
+  font-size:17px;
+}
+
+.section{
+  margin:22px 0 8px;
+  padding:0 14px;
+}
+
+.section h2{
+  font-size:22px;
+  margin:0 0 12px;
+}
+
+.row{
+  display:flex;
+  gap:12px;
+  overflow-x:auto;
+  padding-bottom:8px;
+}
+
+.card{
+  min-width:170px;
+  height:220px;
+  border-radius:24px;
+  padding:16px;
+  background:linear-gradient(160deg,#0f172a,#1d4ed8);
+  box-shadow:0 8px 20px rgba(0,0,0,.45);
+  display:flex;
+  flex-direction:column;
+  justify-content:space-between;
+  cursor:pointer;
+  border:2px solid rgba(255,255,255,.12);
+}
+
+.card h3{
+  margin:0;
+  font-size:21px;
+  line-height:1.2;
+}
+
+.card p{
+  margin:8px 0;
+  font-size:14px;
+  color:#dbeafe;
+}
+
+.tag{
+  background:#dbeafe;
+  color:#003b8f;
+  display:inline-block;
+  padding:7px 10px;
+  border-radius:14px;
+  font-size:13px;
+  font-weight:900;
+}
+
+.progressBox{
+  margin-top:10px;
+  height:10px;
+  background:#1e293b;
+  border-radius:20px;
+  overflow:hidden;
+}
+
+.progress{
+  height:100%;
+  background:#38bdf8;
+  width:0%;
+}
+
+.moduleArea{
+  display:none;
+  padding:16px;
+}
+
+.moduleHeader{
+  padding:20px;
+  border-radius:26px;
+  background:linear-gradient(135deg,#003b8f,#0ea5e9);
+  margin-bottom:18px;
+}
+
+.moduleHeader h2{
+  margin:0;
+  font-size:27px;
+}
+
+.moduleHeader p{
+  font-size:15px;
+  font-weight:bold;
+}
+
+.lesson{
+  background:white;
+  color:#061b35;
+  border-radius:22px;
+  padding:17px;
+  margin-bottom:12px;
+  box-shadow:0 6px 16px rgba(0,0,0,.25);
+}
+
+.lesson h3{
+  margin:0 0 8px;
+  font-size:20px;
+}
+
+.lesson p{
+  margin:0 0 12px;
+  font-size:15px;
+  line-height:1.4;
+  font-weight:bold;
+}
+
+.lesson button{
+  width:100%;
+  border:none;
+  border-radius:15px;
+  padding:13px;
+  font-size:16px;
+  font-weight:900;
+  background:#003b8f;
+  color:white;
+}
+
+.done{
+  background:#16a34a!important;
+}
+
+.back{
+  margin-bottom:15px;
+  width:100%;
+  padding:15px;
+  border:none;
+  border-radius:18px;
+  background:#dbeafe;
+  color:#003b8f;
+  font-size:17px;
+  font-weight:900;
+}
+
+.footer{
+  position:fixed;
+  bottom:0;
+  left:50%;
+  transform:translateX(-50%);
+  max-width:430px;
+  width:100%;
+  background:#001f4d;
+  padding:12px;
+  text-align:center;
+  font-size:14px;
+  font-weight:900;
+  color:white;
+  border-radius:22px 22px 0 0;
+}
+
+.hide{display:none}
+</style>
+</head>
+
+<body>
+
+<div class="app">
+
+  <div id="home">
+    <div class="header">
+      <h1>🎬 Netflix dos Estudos</h1>
+      <p>Curso de Contabilidade Professor Moreira<br>Escolha uma trilha e continue sua revisão.</p>
+      <div class="search">
+        <input type="text" id="searchInput" placeholder="🔎 Pesquisar matéria..." onkeyup="filterCards()">
+      </div>
+    </div>
+
+    <div class="continue">
+      <h2>▶ Continuar estudando</h2>
+      <p id="continueText">Nenhuma trilha iniciada ainda.</p>
+      <button onclick="continueStudy()">Continuar agora</button>
+    </div>
+
+    <div class="section">
+      <h2>📚 Trilhas principais</h2>
+      <div class="row" id="cardsArea"></div>
+    </div>
+
+    <div class="section">
+      <h2>🔥 Revisões rápidas</h2>
+      <div class="row" id="reviewArea"></div>
+    </div>
+  </div>
+
+  <div id="moduleArea" class="moduleArea">
+    <button class="back" onclick="goHome()">⬅ Voltar para início</button>
+
+    <div class="moduleHeader">
+      <h2 id="moduleTitle"></h2>
+      <p id="moduleDesc"></p>
+    </div>
+
+    <div id="lessonsArea"></div>
+  </div>
+
+  <div class="footer">
+    Curso de Contabilidade Professor Moreira<br>
+    WhatsApp: (61) 98532-3574
+  </div>
+
+</div>
+
+<script>
+const trilhas = [
+{
+titulo:"Contabilidade Geral",
+icone:"📘",
+tag:"Base do CFC",
+desc:"Patrimônio, contas, fatos contábeis, lançamentos e demonstrações.",
+aulas:[
+"Conceito, objeto e finalidade da Contabilidade",
+"Patrimônio: bens, direitos e obrigações",
+"Ativo, Passivo e Patrimônio Líquido",
+"Contas patrimoniais e de resultado",
+"Fatos contábeis: permutativos, modificativos e mistos",
+"Escrituração e lançamentos contábeis",
+"Balancete de verificação",
+"DRE, Balanço Patrimonial e DMPL"
+]
+},
+{
+titulo:"Contabilidade de Custos",
+icone:"🏭",
+tag:"Muito cobrado",
+desc:"Custos, despesas, perdas, métodos de custeio e margem de contribuição.",
+aulas:[
+"Origem da Contabilidade de Custos",
+"Gasto, desembolso, investimento, custo e despesa",
+"Custos diretos e indiretos",
+"Custos fixos e variáveis",
+"Custeio por absorção",
+"Custeio variável",
+"Margem de contribuição",
+"Ponto de equilíbrio"
+]
+},
+{
+titulo:"Auditoria",
+icone:"🔎",
+tag:"NBC TA",
+desc:"Normas de auditoria, evidências, planejamento e relatório.",
+aulas:[
+"Objetivo da auditoria",
+"Planejamento de auditoria",
+"Evidência de auditoria",
+"Documentação de auditoria",
+"Risco de auditoria",
+"Controle interno",
+"Opinião do auditor",
+"Relatório de auditoria"
+]
+},
+{
+titulo:"Perícia Contábil",
+icone:"⚖️",
+tag:"NBC TP 01",
+desc:"Perito, laudo, parecer, prova pericial e procedimentos.",
+aulas:[
+"Conceito de perícia contábil",
+"Perito do juízo e assistente técnico",
+"Planejamento da perícia",
+"Procedimentos periciais",
+"Quesitos e diligências",
+"Laudo pericial contábil",
+"Parecer técnico-contábil",
+"Responsabilidade do perito"
+]
+},
+{
+titulo:"CPCs Essenciais",
+icone:"📑",
+tag:"Pronunciamentos",
+desc:"CPC 00, CPC 01, CPC 16, CPC 26, CPC 27 e outros.",
+aulas:[
+"CPC 00 - Estrutura Conceitual",
+"CPC 01 - Redução ao Valor Recuperável",
+"CPC 16 - Estoques",
+"CPC 26 - Demonstrações Contábeis",
+"CPC 27 - Ativo Imobilizado",
+"CPC 24 - Evento Subsequente",
+"CPC 31 - Ativo mantido para venda",
+"CPC 29 - Ativo biológico"
+]
+},
+{
+titulo:"Questões FGV/CFC",
+icone:"📝",
+tag:"Treino final",
+desc:"Revisão por questões objetivas e temas mais recorrentes.",
+aulas:[
+"Questões de Contabilidade Geral",
+"Questões de Custos",
+"Questões de Auditoria",
+"Questões de Perícia",
+"Questões de CPCs",
+"Questões de Contabilidade Pública",
+"Questões de Matemática Financeira",
+"Simulado final"
+]
+},
+{
+titulo:"Revisão de Véspera",
+icone:"⚡",
+tag:"Reta final",
+desc:"Dicas rápidas para memorizar antes da prova.",
+aulas:[
+"50 dicas de Contabilidade Geral",
+"50 dicas de Custos",
+"50 dicas de Auditoria",
+"50 dicas de Perícia",
+"Pegadinhas clássicas da FGV",
+"Fórmulas indispensáveis",
+"Última revisão de CPCs",
+"Checklist do dia da prova"
+]
+}
+];
+
+let lastModule = localStorage.getItem("lastModule");
+
+function getProgress(index){
+  let done = JSON.parse(localStorage.getItem("done_"+index)) || [];
+  return Math.round((done.length / trilhas[index].aulas.length) * 100);
+}
+
+function renderCards(){
+  const cardsArea = document.getElementById("cardsArea");
+  const reviewArea = document.getElementById("reviewArea");
+  cardsArea.innerHTML = "";
+  reviewArea.innerHTML = "";
+
+  trilhas.forEach((t,index)=>{
+    const div = document.createElement("div");
+    div.className = "card";
+    div.setAttribute("data-title", t.titulo.toLowerCase());
+    div.onclick = () => openModule(index);
+
+    div.innerHTML = `
+      <div>
+        <div style="font-size:38px">${t.icone}</div>
+        <h3>${t.titulo}</h3>
+        <p>${t.desc}</p>
+      </div>
+      <div>
+        <span class="tag">${t.tag}</span>
+        <div class="progressBox">
+          <div class="progress" style="width:${getProgress(index)}%"></div>
+        </div>
+        <p>${getProgress(index)}% concluído</p>
+      </div>
+    `;
+
+    if(index < 6){
+      cardsArea.appendChild(div);
+    }else{
+      reviewArea.appendChild(div);
+    }
+  });
+
+  updateContinue();
+}
+
+function openModule(index){
+  localStorage.setItem("lastModule", index);
+  lastModule = index;
+
+  document.getElementById("home").classList.add("hide");
+  document.getElementById("moduleArea").style.display = "block";
+
+  const t = trilhas[index];
+  document.getElementById("moduleTitle").innerText = t.icone + " " + t.titulo;
+  document.getElementById("moduleDesc").innerText = t.desc;
+
+  const lessonsArea = document.getElementById("lessonsArea");
+  lessonsArea.innerHTML = "";
+
+  let done = JSON.parse(localStorage.getItem("done_"+index)) || [];
+
+  t.aulas.forEach((aula,i)=>{
+    const lesson = document.createElement("div");
+    lesson.className = "lesson";
+
+    const concluida = done.includes(i);
+
+    lesson.innerHTML = `
+      <h3>${i+1}. ${aula}</h3>
+      <p>Toque no botão abaixo quando concluir esta aula ou revisão.</p>
+      <button class="${concluida ? 'done' : ''}" onclick="toggleLesson(${index},${i})">
+        ${concluida ? '✅ Concluída' : 'Marcar como concluída'}
+      </button>
+    `;
+
+    lessonsArea.appendChild(lesson);
+  });
+}
+
+function toggleLesson(moduleIndex, lessonIndex){
+  let done = JSON.parse(localStorage.getItem("done_"+moduleIndex)) || [];
+
+  if(done.includes(lessonIndex)){
+    done = done.filter(i => i !== lessonIndex);
+  }else{
+    done.push(lessonIndex);
+  }
+
+  localStorage.setItem("done_"+moduleIndex, JSON.stringify(done));
+  openModule(moduleIndex);
+}
+
+function goHome(){
+  document.getElementById("moduleArea").style.display = "none";
+  document.getElementById("home").classList.remove("hide");
+  renderCards();
+}
+
+function continueStudy(){
+  if(lastModule !== null){
+    openModule(Number(lastModule));
+  }else{
+    openModule(0);
+  }
+}
+
+function updateContinue(){
+  const txt = document.getElementById("continueText");
+
+  if(lastModule !== null){
+    const t = trilhas[Number(lastModule)];
+    txt.innerText = `Última trilha acessada: ${t.titulo} • ${getProgress(Number(lastModule))}% concluído`;
+  }else{
+    txt.innerText = "Nenhuma trilha iniciada ainda.";
+  }
+}
+
+function filterCards(){
+  const term = document.getElementById("searchInput").value.toLowerCase();
+  const cards = document.querySelectorAll(".card");
+
+  cards.forEach(card=>{
+    const title = card.getAttribute("data-title");
+    card.style.display = title.includes(term) ? "flex" : "none";
+  });
+}
+
+renderCards();
+</script>
+
+</body>
+</html>
